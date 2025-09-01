@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Poliester.Dec</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f7f7f7;
+    }
+    header {
+      background: #2c3e50;
+      color: #fff;
+      padding: 20px 0;
+      text-align: center;
+    }
+    nav {
+      background: #34495e;
+      padding: 10px 0;
+      text-align: center;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .products {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .product {
+      flex: 1 1 250px;
+      background: #eaeaea;
+      padding: 20px;
+      border-radius: 6px;
+      text-align: center;
+    }
+    .product img {
+      max-width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+    input, textarea {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      background: #2c3e50;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #1a242f;
+    }
+    footer {
+      text-align: center;
+      padding: 20px 0;
+      background: #34495e;
+      color: #fff;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Poliester.Dec</h1>
+    <p>Decoraciones de poliestireno para tu hogar y eventos</p>
+    <p style="font-size:1.1em; margin-top:10px;"><strong>Teléfono:</strong> +57 3213229947</p>
+  </header>
+  <nav>
+    <a href="#productos">Productos</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <div class="container">
+    <section id="productos">
+      <h2>Nuestros Productos</h2>
+      <div class="products">
+        <div class="product">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Decoración 1">
+          <h3>Decoración Floral</h3>
+          <p>Elegantes flores de poliestireno para mesas y paredes.</p>
+        </div>
+        <div class="product">
+          <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80" alt="Decoración 2">
+          <h3>Figuras Personalizadas</h3>
+          <p>Figuras temáticas para fiestas y eventos especiales.</p>
+        </div>
+        <div class="product">
+          <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80" alt="Decoración 3">
+          <h3>Carteles Decorativos</h3>
+          <p>Carteles y letras en poliestireno para cualquier ocasión.</p>
+        </div>
+      </div>
+    </section>
+    <section id="contacto">
+      <h2>Contacto</h2>
+      <form>
+        <input type="text" placeholder="Nombre" required>
+        <input type="email" placeholder="Correo electrónico" required>
+        <textarea rows="4" placeholder="Mensaje" required></textarea>
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+  </div>
+    <div class="products">
+        <div class="product" onclick="showExample('floral')">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Decoración 1">
+          <h3>Decoración Floral</h3>
+          <p>Elegantes flores de poliestireno para mesas y paredes.</p>
+        </div>
+        <div class="product" onclick="showExample('figuras')">
+          <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80" alt="Decoración 2">
+          <h3>Figuras Personalizadas</h3>
+          <p>Figuras temáticas para fiestas y eventos especiales.</p>
+        </div>
+        <div class="product" onclick="showExample('carteles')">
+          <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80" alt="Decoración 3">
+          <h3>Carteles Decorativos</h3>
+          <p>Carteles y letras en poliestireno para cualquier ocasión.</p>
+        </div>
+      </div>
+      <div id="ejemplo" style="display:none; margin-top:30px; padding:20px; background:#eaeaea; border-radius:6px;">
+        <h3 id="ejemplo-titulo"></h3>
+        <img id="ejemplo-img" src="" alt="" style="max-width:300px; display:block; margin:15px auto; border-radius:4px;">
+        <p id="ejemplo-desc"></p>
+        <button onclick="closeExample()" style="margin-top:10px;">Cerrar ejemplo</button>
+      </div>
+        <script>
+    const ejemplos = {
+      floral: {
+        titulo: "Ejemplo de Decoración Floral",
+        img: "https://images.unsplash.com/photo-1608463026422-8f43ab4ebac0?fm=jpg&ixid=M3wxMjA3fDB8MHxwcm9maWxlLWxpa2VkfDE0fHx8ZW58MHx8fHx8&ixlib=rb-4.0.3&q=60&w=3000",
+        desc: "Flores de poliestireno en tonos pastel, ideal para bodas y eventos elegantes."
+      },
+      figuras: {
+        titulo: "Ejemplo de Figuras Personalizadas",
+        img: "https://m.media-amazon.com/images/I/613YJyV02zL._UF894%2C1000_QL80_.jpg",
+        desc: "Figuras temáticas para fiestas hecha completamente en poliestireno."
+      },
+      carteles: {
+        titulo: "Ejemplo de Carteles Decorativos",
+        img: "https://cdn.pixabay.com/photo/2016/09/30/11/35/vintage-1705063_640.jpg",
+        desc: "Cartel vintage perfecto para eventos corporativos."
+      }
+    };
+
+    function showExample(tipo) {
+      document.getElementById('ejemplo').style.display = 'block';
+      document.getElementById('ejemplo-titulo').textContent = ejemplos[tipo].titulo;
+      document.getElementById('ejemplo-img').src = ejemplos[tipo].img;
+      document.getElementById('ejemplo-img').alt = ejemplos[tipo].titulo;
+      document.getElementById('ejemplo-desc').textContent = ejemplos[tipo].desc;
+    }
+
+    function closeExample() {
+      document.getElementById('ejemplo').style.display = 'none';
+    }
+  </script>
+  <footer>
+    &copy; 2025 Poliester.Dec. Todos los derechos reservados.<br>
+    <span style="font-size:1.1em;">
+      Sebastian Salgado, Samuel Sanabria y Torres Quijano
+    </span>
+  </footer>
+</body>
+</html>
